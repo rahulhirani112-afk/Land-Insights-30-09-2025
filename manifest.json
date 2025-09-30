@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Property Exporter",
+  "version": "2.0",
+  "description": "Auto-fill county from list and export properties automatically.",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage",
+    "downloads"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["all_counties.csv", "processedCounties.csv"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
